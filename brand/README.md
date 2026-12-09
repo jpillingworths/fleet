@@ -1,6 +1,8 @@
-# Fleet brand manual
+# Fleet interface system
 
-Fleet is the working name for this look. It was first drafted as the "AI Research Platform" design system for the class Core UI team, and the token set keeps that name inside `tokens.json`.
+The brand itself (name, story, logo, color, type, voice) is in the repository's main README, with its tokens in `tokens.json`. This file covers the interface side: the token set and components proposed for the platform's screens, kept in `interface-tokens.json`, `tokens.css` and `components/`.
+
+Fleet is the working name for this look. It was first drafted as the "AI Research Platform" design system for the class Core UI team, and the token set keeps that name inside `interface-tokens.json`.
 
 Open `index.html` in this folder for the visual version of this manual.
 
@@ -88,6 +90,6 @@ The site's `tokens.css` (at the repository root) uses the class shell's variable
 | Light surface | Cream `#f5f3ef` | White `#ffffff` |
 | Dark surface | `#2a2a2a` | `#262626` |
 | Accent text in light mode | Oak `#946e24` for links | Bronze `#7d5c1c` |
-| Success and danger | Sage and the values listed in `tokens.json` | Slightly brighter values tuned for status pills |
+| Success and danger | Sage and the values listed in `interface-tokens.json` | Slightly brighter values tuned for status pills |
 
 The manual is the intended source of truth.
