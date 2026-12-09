@@ -1,0 +1,57 @@
+/* Generated from tokens.json. Dark is the default; light applies when <html data-theme="light">. */
+:root {
+  color-scheme: dark;
+  --bg: #1c1c1c;
+  --surface: #2a2a2a;
+  --text: #f5f3ef;
+  --text-muted: #a8a8a8;
+  --border: #4a4a4a;
+  --border-strong: #8a8a8a;
+  --accent: #cfae70;
+  --primary: #cfae70;
+  --on-primary: #1c1c1c;
+  --link: #cfae70;
+  --focus: #cfae70;
+  --danger: #f2a99f;
+  --success: #8ba18e;
+  --warning: #ecb748;
+  --on-warning: #1c1c1c;
+  --chart-sky: #bac7d1;
+  --chart-highlight: #ecb748;
+  --chart-oak: #946e24;
+  --chart-sage: #8ba18e;
+  --font-display: "Libre Caslon Text", "Times New Roman", serif;
+  --font-sans: Inter, Arial, sans-serif;
+  --font-label: Antonio, Impact, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f3ef;
+  --text: #1c1c1c;
+  --text-muted: #5c5c5c;
+  --border: #e4e4e4;
+  --border-strong: #777777;
+  --accent: #cfae70;
+  --primary: #1c1c1c;
+  --on-primary: #ffffff;
+  --link: #946e24;
+  --focus: #946e24;
+  --danger: #b3261e;
+  --success: #2e6b3e;
+  --warning: #ecb748;
+  --on-warning: #1c1c1c;
+  --chart-sky: #bac7d1;
+  --chart-highlight: #ecb748;
+  --chart-oak: #946e24;
+  --chart-sage: #8ba18e;
+}

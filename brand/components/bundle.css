@@ -1,0 +1,92 @@
+/* AI Research Platform base styles. Uses only tokens from tokens.css. Class prefix: rp- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+}
+a, .rp-link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.rp-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.rp-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.rp-muted { color: var(--text-muted); }
+
+/* Button */
+.rp-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 36px; padding: 0 var(--space-4);
+  border: 1px solid var(--primary); border-radius: var(--radius-md);
+  background: var(--primary); color: var(--on-primary);
+  font: 600 14px/20px var(--font-sans); cursor: pointer;
+}
+.rp-btn--secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.rp-btn--quiet { background: transparent; color: var(--text); border-color: transparent; text-decoration: underline; text-underline-offset: 2px; }
+.rp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Card */
+.rp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--space-4);
+}
+.rp-card__title { margin: 0; font: 600 20px/28px var(--font-sans); }
+.rp-card__meta { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: 13px; line-height: 18px; }
+.rp-card__body { margin: var(--space-3) 0 0; }
+.rp-card__actions { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Field */
+.rp-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.rp-field__label { font: 600 13px/18px var(--font-sans); }
+.rp-input {
+  min-height: 36px; padding: 0 var(--space-3);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font: 400 15px/22px var(--font-sans);
+}
+textarea.rp-input { padding: var(--space-2) var(--space-3); min-height: 72px; resize: vertical; }
+.rp-input::placeholder { color: var(--text-muted); }
+.rp-input[aria-invalid="true"] { border-color: var(--danger); }
+.rp-field__hint { color: var(--text-muted); font-size: 13px; line-height: 18px; }
+.rp-field__error { color: var(--danger); font-size: 13px; line-height: 18px; }
+
+/* Table */
+.rp-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.rp-table th, .rp-table td { padding: var(--space-3); text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.rp-table th { background: var(--surface); font-weight: 600; font-size: 13px; }
+.rp-table td.rp-num, .rp-table th.rp-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Label and tag */
+.rp-label {
+  font: 600 13px/16px var(--font-label); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.rp-label--plain { font: 700 11px/16px var(--font-sans); letter-spacing: 0.08em; }
+.rp-tag {
+  display: inline-flex; align-items: center; padding: 2px var(--space-2);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font: 600 12px/16px var(--font-sans); color: var(--text);
+}
+.rp-tag--success { border-color: var(--success); color: var(--success); }
+.rp-tag--danger { border-color: var(--danger); color: var(--danger); }
+.rp-tag--warning { border-color: var(--warning); background: var(--warning); color: var(--on-warning); }
+
+/* States: empty, loading, error */
+.rp-state {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2);
+  padding: var(--space-4); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg);
+}
+.rp-state__title { margin: 0; font: 600 15px/22px var(--font-sans); }
+.rp-state__text { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 20px; }
+.rp-state--error { border-style: solid; border-color: var(--danger); }
+.rp-state--error .rp-state__title { color: var(--danger); }
+.rp-spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--border-strong); border-top-color: var(--accent);
+  animation: rp-spin 0.9s linear infinite;
+}
+@keyframes rp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rp-spinner { animation: none; } }

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet brand manual</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("shell.theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components/bundle.css">
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+.lock{display:flex;align-items:center;gap:10px;font:400 24px/1 var(--font-display);color:var(--text);text-decoration:none} .lock svg{width:28px;height:28px;color:var(--link)}
+.cover{padding:72px 0 56px;border-bottom:1px solid var(--border)} .cover h1{font:400 64px/1.05 var(--font-display);margin:14px 0 14px} .cover p{max-width:62ch;font-size:18px;line-height:28px}
+.lab{font:600 13px/16px var(--font-label);letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
+h2{font:400 34px/1.15 var(--font-display);margin:56px 0 8px} h3{font:600 18px/26px var(--font-sans);margin:24px 0 8px} .small{font-size:13px;line-height:19px} p{max-width:72ch}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px} th{text-align:left;font:600 12px/16px var(--font-label);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);padding:8px 10px;border-bottom:1px solid var(--border-strong)} td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+code{font:12.5px ui-monospace,Menlo,monospace} .chip{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid var(--border-strong);vertical-align:-4px;margin-right:6px}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px} .tile{border:1px solid var(--border);border-radius:10px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center} .tile svg{width:84px;height:84px}
+.tile.dark{background:#1c1c1c;color:#cfae70} .tile.light{background:#fff;color:#1c1c1c} .tile span{font-size:12.5px;color:#8a8a8a}
+.clear{position:relative;display:inline-block;padding:21px;border:1px dashed var(--border-strong)} .clear svg{width:84px;height:84px;display:block;color:var(--link);outline:1px solid var(--border)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:10px} .rules ul{margin:8px 0 0;padding-left:18px} .rules li{margin:4px 0}
+.type{padding:16px 0;border-bottom:1px solid var(--border)} .type .meta{display:flex;gap:14px;color:var(--text-muted);font-size:12.5px;margin-bottom:6px}
+.comp{border-top:1px solid var(--border);padding:8px 0 18px} .demo{border:1px solid var(--border);border-radius:10px;margin:8px 0 10px;overflow:auto} .comp ul{padding-left:18px;margin:6px 0} .comp p{margin:6px 0}
+.switch{font:500 13px var(--font-sans);border:1px solid var(--border-strong);background:none;color:var(--text);border-radius:99px;padding:7px 14px;cursor:pointer}
+.note{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin-top:16px}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a class="lock" href="../index.html"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg>Fleet</a><button class="switch" id="sw" type="button">Switch color mode</button></div>
+<header class="cover"><span class="lab">Brand manual · version 1 · December 2026</span><h1>Many agents,<br>one direction.</h1><p>The look and voice of Fleet, an interface concept for a research platform where you build your own research pipeline from AI agents. Everything here is a proposal by JP Illingworth for the class Core UI team.</p></header>
+
+<h2>Name and logo</h2>
+<p>The name is Fleet. The mark is three sails on a waterline, drawn on a 36 unit grid. Use gold on dark backgrounds and black on light ones.</p>
+<div class="logos"><div class="tile dark"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg><span>Gold on black: primary</span></div><div class="tile light"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg><span>Black on white</span></div><div class="tile dark" style="color:#f5f3ef"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg><span>White, one color</span></div><div class="tile" style="gap:18px"><a class="lock" style="font-size:40px"><svg style="width:46px;height:46px" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg>Fleet</a><span>Lockup: mark, then the word in Libre Caslon Text</span></div></div>
+<div class="rules"><div><h3>Clear space and size</h3><div class="clear"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg></div><ul><li>Keep a margin of a quarter of the mark's width on every side.</li><li>Smallest size: 16 pixels alone, 20 pixels in the lockup.</li></ul></div><div><h3>Do not</h3><ul><li>Recolor the sails outside gold, black or white.</li><li>Tilt, outline, or add shadows and gradients.</li><li>Place the mark on a photograph or a busy pattern.</li><li>Set the word Fleet in another typeface.</li><li>Combine it with any Vanderbilt logo, seal or V mark.</li></ul></div></div>
+<h3>Explored and set aside</h3>
+<div class="logos"><div class="tile dark"><img src="logo/explorations/option-b-formation.svg" width="84" height="84" alt="Dots in formation"><span>Option B: dots in formation</span></div><div class="tile dark"><img src="logo/explorations/option-c-compass.svg" width="84" height="84" alt="Compass star"><span>Option C: compass star</span></div></div>
+
+<h2>Color</h2>
+<p>Dark is the default and light is supported everywhere. Every token has a value in both modes, so a view that uses only tokens works in both. Colors follow Vanderbilt's public brand guide; grays for dark mode and the state colors were added because the guide has no equivalent.</p>
+<table><thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Use</th></tr></thead><tbody><tr><td><code>bg</code></td><td><span class="chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td><span class="chip" style="background:#ffffff"></span><code>#ffffff</code></td><td>Page background. Vanderbilt Black in dark mode, White in light mode.</td></tr><tr><td><code>surface</code></td><td><span class="chip" style="background:#2a2a2a"></span><code>#2a2a2a</code></td><td><span class="chip" style="background:#f5f3ef"></span><code>#f5f3ef</code></td><td>Cards, panels, table headers, inputs. Light value is Vanderbilt Cream. Dark value is added, not from the brand guide.</td></tr><tr><td><code>text</code></td><td><span class="chip" style="background:#f5f3ef"></span><code>#f5f3ef</code></td><td><span class="chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td>Main text on bg and surface. 15.4 to 1 on bg in both modes.</td></tr><tr><td><code>text-muted</code></td><td><span class="chip" style="background:#a8a8a8"></span><code>#a8a8a8</code></td><td><span class="chip" style="background:#5c5c5c"></span><code>#5c5c5c</code></td><td>Secondary text, hints, table captions, on bg or surface. At least 6.0 to 1. Added: Vanderbilt Dark Gray (#777777) is too light for small text.</td></tr><tr><td><code>border</code></td><td><span class="chip" style="background:#4a4a4a"></span><code>#4a4a4a</code></td><td><span class="chip" style="background:#e4e4e4"></span><code>#e4e4e4</code></td><td>Dividers and card outlines. Decorative only, never the only sign of a control. Light value is Vanderbilt Light Gray.</td></tr><tr><td><code>border-strong</code></td><td><span class="chip" style="background:#8a8a8a"></span><code>#8a8a8a</code></td><td><span class="chip" style="background:#777777"></span><code>#777777</code></td><td>Outlines of inputs and secondary buttons on bg or surface. At least 3 to 1. Light value is Vanderbilt Dark Gray.</td></tr><tr><td><code>accent</code></td><td><span class="chip" style="background:#cfae70"></span><code>#cfae70</code></td><td><span class="chip" style="background:#cfae70"></span><code>#cfae70</code></td><td>Vanderbilt Flat Gold. Highlights, active markers, decoration. Never text or a button fill on a light background (2.1 to 1 on white).</td></tr><tr><td><code>primary</code></td><td><span class="chip" style="background:#cfae70"></span><code>#cfae70</code></td><td><span class="chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td>Fill of the primary button. Gold in dark mode, black in light mode.</td></tr><tr><td><code>on-primary</code></td><td><span class="chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td><span class="chip" style="background:#ffffff"></span><code>#ffffff</code></td><td>Text on primary. 8.1 to 1 in dark mode, 17 to 1 in light mode.</td></tr><tr><td><code>link</code></td><td><span class="chip" style="background:#cfae70"></span><code>#cfae70</code></td><td><span class="chip" style="background:#946e24"></span><code>#946e24</code></td><td>Links on bg. Light value is Vanderbilt Oak: 4.65 to 1 on white but only 4.2 to 1 on surface, so links on cards in light mode are always underlined.</td></tr><tr><td><code>focus</code></td><td><span class="chip" style="background:#cfae70"></span><code>#cfae70</code></td><td><span class="chip" style="background:#946e24"></span><code>#946e24</code></td><td>Keyboard focus ring on bg or surface. At least 3 to 1.</td></tr><tr><td><code>danger</code></td><td><span class="chip" style="background:#f2a99f"></span><code>#f2a99f</code></td><td><span class="chip" style="background:#b3261e"></span><code>#b3261e</code></td><td>Error text and error outlines on bg or surface. Added, not from the brand guide. At least 5.9 to 1.</td></tr><tr><td><code>success</code></td><td><span class="chip" style="background:#8ba18e"></span><code>#8ba18e</code></td><td><span class="chip" style="background:#2e6b3e"></span><code>#2e6b3e</code></td><td>Success text and outlines on bg or surface. Dark value is Vanderbilt Sage, light value is added. At least 5.2 to 1.</td></tr><tr><td><code>warning</code></td><td><span class="chip" style="background:#ecb748"></span><code>#ecb748</code></td><td><span class="chip" style="background:#ecb748"></span><code>#ecb748</code></td><td>Vanderbilt Highlight. Fill of warning tags, always with on-warning text.</td></tr><tr><td><code>on-warning</code></td><td><span class="chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td><span class="chip" style="background:#1c1c1c"></span><code>#1c1c1c</code></td><td>Text on warning. 9.3 to 1.</td></tr><tr><td><code>chart-sky</code></td><td><span class="chip" style="background:#bac7d1"></span><code>#bac7d1</code></td><td><span class="chip" style="background:#bac7d1"></span><code>#bac7d1</code></td><td>Vanderbilt Sky. Charts only.</td></tr><tr><td><code>chart-highlight</code></td><td><span class="chip" style="background:#ecb748"></span><code>#ecb748</code></td><td><span class="chip" style="background:#ecb748"></span><code>#ecb748</code></td><td>Vanderbilt Highlight. Charts only.</td></tr><tr><td><code>chart-oak</code></td><td><span class="chip" style="background:#946e24"></span><code>#946e24</code></td><td><span class="chip" style="background:#946e24"></span><code>#946e24</code></td><td>Vanderbilt Oak. Charts only.</td></tr><tr><td><code>chart-sage</code></td><td><span class="chip" style="background:#8ba18e"></span><code>#8ba18e</code></td><td><span class="chip" style="background:#8ba18e"></span><code>#8ba18e</code></td><td>Vanderbilt Sage. Charts only.</td></tr></tbody></table>
+<div class="note small">Gold is decoration and emphasis. On a light background it measures 2.1 to 1 against white, so it is never text or a button fill there. The main button is gold in dark mode and black in light mode.</div>
+
+<h2>Type</h2>
+<p>Three free Google fonts: Libre Caslon Text for the page title, Inter for everything else, and Antonio for short uppercase labels. The fallbacks are Times New Roman, Arial and Impact.</p>
+<div class="type"><div class="meta"><code>text-display</code><span>40px / 44px · 400</span></div><div style="font-family:var(--font-display);font-size:40px;line-height:44px;font-weight:400;">Night-shift sleep and medication errors</div><div class="rp-muted small">Page titles only. One per page.</div></div><div class="type"><div class="meta"><code>text-h1</code><span>28px / 34px · 600</span></div><div style="font-family:var(--font-sans);font-size:28px;line-height:34px;font-weight:600;">Find papers that test this method</div><div class="rp-muted small">Section headings.</div></div><div class="type"><div class="meta"><code>text-h2</code><span>20px / 28px · 600</span></div><div style="font-family:var(--font-sans);font-size:20px;line-height:28px;font-weight:600;">Find papers that test this method</div><div class="rp-muted small">Card and panel titles.</div></div><div class="type"><div class="meta"><code>text-body</code><span>15px / 22px · 400</span></div><div style="font-family:var(--font-sans);font-size:15px;line-height:22px;font-weight:400;">Find papers that test this method</div><div class="rp-muted small">Default text everywhere.</div></div><div class="type"><div class="meta"><code>text-small</code><span>13px / 18px · 400</span></div><div style="font-family:var(--font-sans);font-size:13px;line-height:18px;font-weight:400;">Find papers that test this method</div><div class="rp-muted small">Hints, captions, table metadata.</div></div><div class="type"><div class="meta"><code>text-label</code><span>13px / 16px · 600</span></div><div style="font-family:var(--font-label);font-size:13px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;">LITERATURE</div><div class="rp-muted small">Short all-capitals tags in the shell: categories, statuses, group headings. Never sentences.</div></div>
+
+<h2>Space and shape</h2>
+<p>Borders, not shadows. A card is a surface with a border outline.</p>
+<table><thead><tr><th>Token</th><th>Value</th><th></th><th>Use</th></tr></thead><tbody><tr><td><code>space-1</code></td><td>4px</td><td><span style="display:inline-block;height:12px;width:4px;background:var(--accent)"></span></td><td>Gap between an icon and its text.</td></tr><tr><td><code>space-2</code></td><td>8px</td><td><span style="display:inline-block;height:12px;width:8px;background:var(--accent)"></span></td><td>Gap between a field label and its input, padding inside tags.</td></tr><tr><td><code>space-3</code></td><td>12px</td><td><span style="display:inline-block;height:12px;width:12px;background:var(--accent)"></span></td><td>Table cell padding, gap between buttons.</td></tr><tr><td><code>space-4</code></td><td>16px</td><td><span style="display:inline-block;height:12px;width:16px;background:var(--accent)"></span></td><td>Card padding, gap between form fields.</td></tr><tr><td><code>space-6</code></td><td>24px</td><td><span style="display:inline-block;height:12px;width:24px;background:var(--accent)"></span></td><td>Gap between cards and between sections of a view.</td></tr><tr><td><code>space-8</code></td><td>32px</td><td><span style="display:inline-block;height:12px;width:32px;background:var(--accent)"></span></td><td>Page margins in the shell.</td></tr><tr><td><code>radius-sm</code></td><td>4px</td><td><span style="display:inline-block;height:34px;width:64px;border:1px solid var(--border-strong);border-radius:4px"></span></td><td>Tags, inputs.</td></tr><tr><td><code>radius-md</code></td><td>6px</td><td><span style="display:inline-block;height:34px;width:64px;border:1px solid var(--border-strong);border-radius:6px"></span></td><td>Buttons.</td></tr><tr><td><code>radius-lg</code></td><td>10px</td><td><span style="display:inline-block;height:34px;width:64px;border:1px solid var(--border-strong);border-radius:10px"></span></td><td>Cards, panels, message boxes.</td></tr></tbody></table>
+
+<h2>Components</h2>
+<p>Six base components in plain markup, styled by <code>components/bundle.css</code>. A service can use them in any framework or none.</p>
+<section class="comp"><h3>Button</h3><div class="demo"><div class="rp-row" style="padding:var(--space-6)">
+  <button class="rp-btn">Add to project</button>
+  <button class="rp-btn rp-btn--secondary">Preview</button>
+  <button class="rp-btn rp-btn--quiet">Cancel</button>
+  <button class="rp-btn" disabled>Saving</button>
+</div></div><div class="rp-muted small"><p>A button starts an action; each view has at most one primary button.</p><ul><li>Primary: <code>&lt;button class=&quot;rp-btn&quot;&gt;</code>. Gold with black text in dark mode, black with white text in light mode.</li><li>Secondary: add <code>rp-btn--secondary</code>. For the other choices beside the primary.</li><li>Quiet: add <code>rp-btn--quiet</code>. For cancel and dismiss.</li><li>You provide the text. Name the action (&quot;Add to project&quot;), in sentence case.</li><li>Use a real <code>&lt;button&gt;</code> so keyboard and screen readers work. The focus ring comes from the base styles.</li></ul></div></section><section class="comp"><h3>Card</h3><div class="demo"><div style="padding:var(--space-6);max-width:520px">
+  <article class="rp-card">
+    <div class="rp-row" style="justify-content:space-between">
+      <span class="rp-label rp-label--plain">Literature</span>
+      <span class="rp-tag rp-tag--success">Reviewed</span>
+    </div>
+    <h3 class="rp-card__title" style="margin-top:var(--space-2)">Sleep loss and medication errors on night shifts</h3>
+    <p class="rp-card__meta">Haddad and others, 2021 · saved by Paper Scout</p>
+    <p class="rp-card__body">Nurses sleeping under six hours before a shift made more barcode scanning errors. <a href="#">Open source</a></p>
+    <div class="rp-card__actions">
+      <button class="rp-btn">Add to project</button>
+      <button class="rp-btn rp-btn--secondary">Preview</button>
+    </div>
+  </article>
+</div></div><div class="rp-muted small"><p>A card groups one result or one item: a paper, a dataset, a claim.</p><ul><li>Structure: <code>rp-card</code> holding <code>rp-card__title</code>, optional <code>rp-card__meta</code>, <code>rp-card__body</code> and <code>rp-card__actions</code>.</li><li>You provide the title, where the item came from (in the meta line), and at most two actions.</li><li>A card is <code>surface</code> with a <code>border</code> outline. No shadows, no colored side stripes.</li><li>Stack cards with a <code>space-6</code> gap.</li></ul></div></section><section class="comp"><h3>Field</h3><div class="demo"><form class="rp-stack" style="padding:var(--space-6);max-width:440px" onsubmit="return false">
+  <div class="rp-field">
+    <label class="rp-field__label" for="q">Research question</label>
+    <input class="rp-input" id="q" placeholder="What do you want to find out?">
+    <span class="rp-field__hint">One sentence is enough to start.</span>
+  </div>
+  <div class="rp-field">
+    <label class="rp-field__label" for="n">Number of papers</label>
+    <input class="rp-input" id="n" value="abc" aria-invalid="true" aria-describedby="n-err">
+    <span class="rp-field__error" id="n-err">Enter a number from 1 to 50.</span>
+  </div>
+  <div class="rp-row">
+    <button class="rp-btn">Find papers</button>
+    <button class="rp-btn rp-btn--quiet" type="button">Cancel</button>
+  </div>
+</form></div><div class="rp-muted small"><p>A field is one labeled input with an optional hint or error.</p><ul><li>Structure: <code>rp-field</code> holding a <code>&lt;label class=&quot;rp-field__label&quot;&gt;</code>, an <code>rp-input</code>, then <code>rp-field__hint</code> or <code>rp-field__error</code>.</li><li>You provide the label (always visible, never only a placeholder) and connect it with <code>for</code> and <code>id</code>.</li><li>For an error, set <code>aria-invalid=&quot;true&quot;</code> on the input and say how to fix it. The message carries the meaning; the red outline only supports it.</li><li>Works on <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> and <code>&lt;textarea&gt;</code>.</li></ul></div></section><section class="comp"><h3>Label</h3><div class="demo"><div class="rp-stack" style="padding:var(--space-6)">
+  <div>
+    <p class="rp-muted" style="margin:0 0 var(--space-2);font-size:13px">Shell: Antonio</p>
+    <div class="rp-row" style="gap:var(--space-6)">
+      <span class="rp-label">Literature</span><span class="rp-label">Data</span><span class="rp-label">Funding</span><span class="rp-label">Inputs</span><span class="rp-label">Unreviewed</span>
+    </div>
+  </div>
+  <div>
+    <p class="rp-muted" style="margin:0 0 var(--space-2);font-size:13px">Service views: plain variant</p>
+    <div class="rp-row" style="gap:var(--space-6)">
+      <span class="rp-label rp-label--plain">Literature</span><span class="rp-label rp-label--plain">Data</span><span class="rp-label rp-label--plain">Funding</span><span class="rp-label rp-label--plain">Inputs</span><span class="rp-label rp-label--plain">Unreviewed</span>
+    </div>
+  </div>
+  <div class="rp-row">
+    <span class="rp-tag">Draft</span><span class="rp-tag rp-tag--success">Approved</span><span class="rp-tag rp-tag--warning">Changes requested</span><span class="rp-tag rp-tag--danger">Failed</span>
+  </div>
+</div></div><div class="rp-muted small"><p>A label is a short all-capitals tag that names a category or a group; a tag shows a status.</p><ul><li>In the shell: <code>&lt;span class=&quot;rp-label&quot;&gt;</code>, set in Antonio.</li><li>In service views: add <code>rp-label--plain</code>, which uses the body font in bold capitals. Service views may not be able to download Antonio, and its fallback is too heavy.</li><li>You provide one to three words. Write them in normal case in the markup; the style makes them capitals.</li><li>Status tags: <code>rp-tag</code> with <code>rp-tag--success</code>, <code>rp-tag--warning</code> or <code>rp-tag--danger</code>. The word carries the meaning, the color supports it.</li></ul></div></section><section class="comp"><h3>States</h3><div class="demo"><div class="rp-stack" style="padding:var(--space-6);max-width:520px">
+  <div class="rp-state" role="status">
+    <div class="rp-row"><span class="rp-spinner" aria-hidden="true"></span><p class="rp-state__title">Searching papers</p></div>
+    <p class="rp-state__text">This usually takes a few seconds.</p>
+  </div>
+  <div class="rp-state">
+    <p class="rp-state__title">No papers saved yet</p>
+    <p class="rp-state__text">Search for a topic and add the ones that matter.</p>
+    <button class="rp-btn rp-btn--secondary">Find papers</button>
+  </div>
+  <div class="rp-state rp-state--error" role="alert">
+    <p class="rp-state__title">Could not reach the paper index</p>
+    <p class="rp-state__text">Check that the service is running, then try again.</p>
+    <button class="rp-btn rp-btn--secondary">Try again</button>
+  </div>
+</div></div><div class="rp-muted small"><p>States cover the three moments every view must handle: loading, empty and error.</p><ul><li>Loading: <code>rp-state</code> with <code>role=&quot;status&quot;</code>, an <code>rp-spinner</code> and what is happening in words.</li><li>Empty: <code>rp-state</code> saying what is missing and one action that fixes it.</li><li>Error: <code>rp-state rp-state--error</code> with <code>role=&quot;alert&quot;</code>. Say what happened, then what to do next.</li><li>You provide the wording. Never show a blank view, a bare spinner or a raw error code.</li></ul></div></section><section class="comp"><h3>Table</h3><div class="demo"><div style="padding:var(--space-6)">
+  <table class="rp-table">
+    <thead><tr><th>Column</th><th>Type</th><th class="rp-num">Rows</th><th class="rp-num">Missing</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>nurse_id</td><td class="rp-muted">text</td><td class="rp-num">64</td><td class="rp-num">0</td><td><span class="rp-tag rp-tag--success">Complete</span></td></tr>
+      <tr><td>sleep_hours</td><td class="rp-muted">number</td><td class="rp-num">64</td><td class="rp-num">3</td><td><span class="rp-tag rp-tag--warning">Gaps</span></td></tr>
+      <tr><td>scan_errors</td><td class="rp-muted">number</td><td class="rp-num">64</td><td class="rp-num">21</td><td><span class="rp-tag rp-tag--danger">Unusable</span></td></tr>
+    </tbody>
+  </table>
+</div></div><div class="rp-muted small"><p>A table shows rows that people compare, such as dataset columns or ranked sources.</p><ul><li>Use <code>&lt;table class=&quot;rp-table&quot;&gt;</code> with a real <code>&lt;thead&gt;</code> and <code>&lt;th&gt;</code> cells.</li><li>Add <code>rp-num</code> to number columns so they align right with even digit widths.</li><li>You provide the column headings in sentence case. Keep cells short; put long text in a card.</li><li>A status in a table is a tag with a word in it, never color alone.</li></ul></div></section>
+
+<h2>Voice</h2>
+<div class="rules"><div><ul><li>Plain words. Say "Find papers," not "Execute literature retrieval."</li><li>Sentence case for headings and buttons. All capitals only in labels.</li><li>Buttons name the action: "Add to project," "Run check." Never "OK" or "Submit."</li></ul></div><div><ul><li>Errors say what happened and what to do next, in that order.</li><li>Every view names the service it belongs to and shows where its results came from.</li><li>One word for one thing: project, service, knowledge graph, dataset.</li></ul></div></div>
+
+<h2>Rules every view follows</h2>
+<table><thead><tr><th>Rule</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Tokens only</td><td>Never a fixed color, so both modes work.</td></tr><tr><td>Three states</td><td>Loading, empty and error, and the error state has a Try again button.</td></tr><tr><td>One frame</td><td>A service view is at most 640 pixels tall and scrolls inside.</td></tr><tr><td>Never color alone</td><td>Pair every color with a word or a shape.</td></tr><tr><td>One main action</td><td>One primary button per view.</td></tr><tr><td>Landing first</td><td>The public page tells the story; the app opens only from "Open the app".</td></tr></tbody></table>
+
+<footer>Fleet is a class project for Software Engineering in the Age of AI, not a Vanderbilt University initiative. It contains no university logo, seal or mark. Source for this page: <code>brand/tokens.json</code> and <code>brand/README.md</code>.</footer>
+</div>
+<script>document.getElementById("sw").onclick=function(){var h=document.documentElement,n=h.getAttribute("data-theme")==="light"?"dark":"light";h.setAttribute("data-theme",n);try{localStorage.setItem("shell.theme",n)}catch(e){}};</script>
+</body></html>

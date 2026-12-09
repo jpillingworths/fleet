@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet: demo of the research platform</title>
+<meta name="description" content="Fleet is a class project: a demo of the interface for a research platform where you build your own research pipeline from AI agents. Sample content only.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("shell.theme");if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600&family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 400 14.5px/1.5 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: 30px; line-height: 1.15; } h2 { font-size: 21px; } h3 { font-size: 15px; margin: 0; font-weight: 600; }
+p { margin: 0; }
+.label { font: 600 12px/16px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .between { justify-content: space-between; } .stack { display: flex; flex-direction: column; gap: 12px; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel-3); padding: 1px 6px; border-radius: 5px; }
+
+/* frame */
+.frame { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.frame.agent-open { grid-template-columns: 264px minmax(0, 1fr) 400px; }
+.frame.side-closed { grid-template-columns: 0 minmax(0, 1fr); } .frame.side-closed.agent-open { grid-template-columns: 0 minmax(0, 1fr) 400px; }
+.frame.side-closed .side { display: none; }
+.side { background: var(--side); color: var(--side-ink); padding: 14px 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 12px; color: #f5f3ef; font: 400 24px/1 var(--display); }
+.brand svg { color: #cfae70; }
+.side h6 { margin: 14px 8px 4px; font: 600 11px/14px var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--side-muted); }
+.navlink, .grp-head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border-radius: 8px; color: var(--side-ink); font-size: 13.5px; background: none; border: 0; text-align: left; }
+.navlink:hover, .grp-head:hover { background: var(--side-hover); color: #fff; } .navlink.active { background: var(--side-active); color: #fff; box-shadow: inset 2px 0 0 #cfae70; }
+.navlink .ico { width: 20px; height: 20px; flex: none; border-radius: 5px; overflow: hidden; display: grid; place-items: center; } .navlink .ico svg { width: 20px; height: 20px; display: block; }
+.navlink .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 99px; background: #7fc8a0; margin-left: auto; flex: none; }
+.grp-head { font: 600 11px/14px var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--side-muted); padding: 8px 10px 4px; }
+.grp-head .n { margin-left: auto; font: 500 11px/1 var(--font); letter-spacing: 0; } .grp-head .chev { transition: transform .15s; } .grp.closed .chev { transform: rotate(-90deg); } .grp.closed .grp-body { display: none; }
+.side input { width: 100%; margin: 4px 0 2px; padding: 7px 10px; border-radius: 8px; border: 1px solid #3a3a3a; background: #1f1f1f; color: #f5f3ef; font: inherit; font-size: 13px; }
+.side .new { margin: 0 0 6px; justify-content: center; background: #cfae70; color: #1c1c1c; font-weight: 600; } .side .new:hover { background: #e0c48f; color: #1c1c1c; }
+.side-foot { margin-top: auto; padding: 10px 8px 2px; font-size: 11.5px; color: var(--side-muted); border-top: 1px solid #2e2e2e; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .crumbs { font-size: 13px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.page { padding: 26px 32px 40px; max-width: 1180px; width: 100%; }
+.foot { margin-top: auto; padding: 18px 32px 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font-weight: 500; font-size: 13.5px; white-space: nowrap; }
+.btn:hover { background: var(--panel-3); } .btn.primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); font-weight: 600; } .btn.primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+.btn.sm { min-height: 30px; padding: 0 10px; font-size: 12.5px; } .btn.icon { padding: 0; width: 36px; justify-content: center; } .btn:disabled { opacity: .5; cursor: default; }
+.theme { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 10px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; font-size: 13px; font-weight: 500; }
+.theme .track { width: 30px; height: 16px; border-radius: 99px; background: var(--panel-3); border: 1px solid var(--line-strong); position: relative; }
+.theme .track::after { content: ""; position: absolute; top: 1px; left: 1px; width: 12px; height: 12px; border-radius: 99px; background: var(--accent); transition: transform .18s; }
+[data-theme="light"] .theme .track::after { transform: translateX(14px); }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); } .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); } .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); } .pill.gray { background: var(--panel-3); color: var(--ink-2); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.grid { display: grid; gap: 14px; } .grid.auto { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } .grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 18px 0; overflow-x: auto; }
+.tab { padding: 9px 14px; font-weight: 500; font-size: 13.5px; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.empty { padding: 30px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.notice { border: 1px solid var(--accent-line); background: var(--accent-tint); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; }
+.notice.bad { border-color: var(--bad-line); background: var(--bad-soft); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; } th { text-align: left; font: 600 11.5px/16px var(--label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); } td { padding: 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.progress { height: 6px; background: var(--panel-3); border-radius: 99px; overflow: hidden; } .progress > div { height: 100%; background: var(--accent); }
+.hero { background: radial-gradient(900px 260px at 0% 0%, var(--accent-soft), transparent 60%), var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; }
+.tpl { text-align: left; display: flex; flex-direction: column; gap: 8px; transition: transform .12s, border-color .12s; } .tpl:hover { transform: translateY(-2px); border-color: var(--accent-line); }
+.tpl ol { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--ink-2); counter-reset: s; } .tpl li { counter-increment: s; display: flex; gap: 8px; } .tpl li::before { content: counter(s); width: 18px; height: 18px; border-radius: 99px; background: var(--panel-3); display: grid; place-items: center; font-size: 10.5px; color: var(--muted); flex: none; }
+
+/* workflow */
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin-bottom: 12px; overflow: hidden; }
+.stage.current { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.stage > summary { display: flex; gap: 14px; align-items: center; padding: 14px 18px; cursor: pointer; list-style: none; } .stage > summary::-webkit-details-marker { display: none; }
+.num { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--panel-3); font: 600 15px/1 var(--label); flex: none; }
+.step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 18px; border-top: 1px solid var(--line-2); }
+.step .mark { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+
+/* service view frame: one standard frame, at most 640px tall, scrolls inside */
+.viewframe { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+.viewframe > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel-2); flex-wrap: wrap; }
+.viewbody { max-height: 640px; overflow-y: auto; padding: 18px; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; } .seg button { border: 0; background: none; padding: 5px 11px; font-size: 12.5px; } .seg button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-ink); font-weight: 600; }
+.skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--panel-3), var(--line), var(--panel-3)); background-size: 200% 100%; animation: sh 1.2s linear infinite; margin: 10px 0; } @keyframes sh { to { background-position: -200% 0; } }
+.item { border-top: 1px solid var(--line-2); padding: 9px 0; } .item:first-child { border-top: 0; }
+blockquote { margin: 4px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--line-strong); color: var(--muted); font-size: 13px; }
+
+/* graph */
+.graphwrap { position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+#gsvg { display: block; width: 100%; height: 440px; }
+.zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.gnode text { font: 500 12px var(--font); fill: var(--graph-text); paint-order: stroke; stroke: var(--graph-halo); stroke-width: 4px; }
+.gnode .shape { fill: var(--panel-2); stroke: var(--accent); stroke-width: 2; } .gnode:hover .shape, .gnode:focus .shape { fill: var(--accent-soft); }
+
+/* agent drawer */
+.agent { border-left: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; height: 100vh; display: none; flex-direction: column; }
+.agent-open .agent { display: flex; }
+.agent > header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 92%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; } .msg.user { align-self: flex-end; background: var(--btn-bg); color: var(--btn-ink); } .msg.bot { background: var(--panel-3); }
+.calls { font-size: 12.5px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; } .calls summary { cursor: pointer; font-weight: 600; } .calls li { margin: 4px 0; }
+.agent form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); } .agent input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; }
+.field { padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; width: 100%; max-width: 420px; }
+.sw { display: flex; flex-direction: column; gap: 6px; font-size: 12px; } .sw i { height: 46px; border-radius: 8px; border: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .frame, .frame.agent-open { grid-template-columns: minmax(0, 1fr); }
+  .side { position: fixed; z-index: 30; width: 280px; left: 0; top: 0; box-shadow: 0 0 0 100vmax rgba(0,0,0,.5); } .frame:not(.side-open) .side { display: none; }
+  .frame.side-open .side { display: flex; }
+  .agent { position: fixed; z-index: 30; inset: 0; height: auto; }
+  .page { padding: 20px 16px 32px; } .bar { padding: 10px 14px; } .foot { padding: 16px; } .theme .txt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <nav class="side" id="side" aria-label="Main"></nav>
+  <div class="main">
+    <div class="bar">
+      <button class="btn icon" id="menu" aria-label="Show or hide the menu" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+      <div class="crumbs" id="crumbs"></div>
+      <span class="pill warn" title="Sample content. No agent runs in this browser.">Demo</span>
+      <button class="theme" id="theme" type="button"><span class="track" aria-hidden="true"></span><span class="txt"></span></button>
+      <button class="btn primary" id="ask" type="button">Ask the agent</button>
+    </div>
+    <main class="page" id="page" tabindex="-1"></main>
+    <footer class="foot"><strong style="color:var(--ink)">Fleet is a class project, not a Vanderbilt University initiative.</strong> It is a student concept by JP Illingworth for the research platform built by the class in Software Engineering in the Age of AI. This page is a demo with sample content: no agent runs here. The working agents are services built by students and live in the class repository. <a href="index.html" style="color:var(--accent);text-decoration:underline">Back to the start</a></footer>
+  </div>
+  <aside class="agent" id="agent" aria-label="Agent">
+    <header><div><h3>Agent</h3><div class="small muted">Demo conversation</div></div><button class="btn sm" id="agentClose" type="button">Close</button></header>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form id="agentForm"><input id="agentIn" aria-label="Message to the agent" placeholder="Ask about this project"><button class="btn primary">Send</button></form>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script>
+(function () {
+  var D = window.FLEET_DATA, S = D.services, W = D.workflows;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var CATS = [["literature", "Literature"], ["data", "Data"], ["experiment", "Experiment"], ["writing", "Writing"], ["funding", "Funding"], ["tools", "Tools"]];
+  var svc = function (id) { return S.filter(function (s) { return s.id === id; })[0]; };
+  var LOGO = '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 36 36" fill="currentColor"><path d="M4 28 L14 4 L14 28 Z"/><path d="M16 28 L24 10 L24 28 Z"/><path d="M26 28 L32 16 L32 28 Z"/><rect x="2" y="30" width="32" height="2"/></svg>';
+
+  /* ---------- theme: dark by default, stored under the class shell's key */
+  function pref() { try { return localStorage.getItem("shell.theme") || "dark"; } catch (e) { return "dark"; } }
+  function resolved(p) { return p === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : (p === "light" ? "light" : "dark"); }
+  function setTheme(p) { try { localStorage.setItem("shell.theme", p); } catch (e) {} applyTheme(); }
+  function applyTheme() {
+    var r = resolved(pref()); document.documentElement.setAttribute("data-theme", r);
+    var b = $("theme"); b.querySelector(".txt").textContent = r === "dark" ? "Dark mode" : "Light mode";
+    b.setAttribute("aria-label", "Color mode: " + r + ". Switch to " + (r === "dark" ? "light" : "dark") + " mode"); b.setAttribute("aria-pressed", r === "light");
+  }
+  $("theme").onclick = function () { setTheme(resolved(pref()) === "dark" ? "light" : "dark"); if (location.hash === "#/settings") route(); };
+
+  /* ---------- sidebar */
+  var closed = {};
+  function side() {
+    var h = '<a class="brand" href="index.html" title="Back to the start">' + LOGO + "Fleet</a>" +
+      '<a class="navlink new" href="#/new">New project</a>' +
+      "<h6>Recent projects</h6>" + nav("#/", "Prompt patterns for AI agents") + nav("#/project/night-shift", "Night-shift sleep and medication errors") +
+      "<h6>Project tools</h6>" + nav("#/workflow", "Workflow") + nav("#/graph", "Knowledge graph") +
+      '<h6>Services <span style="font:500 11px var(--font);letter-spacing:0">' + S.length + '</span></h6><input id="q" type="search" placeholder="Search services" aria-label="Search services">' + '<div id="svcs"></div>' +
+      "<h6>Shared</h6>" + nav("#/resources", "Resources") + nav("#/design", "Design definition") + nav("#/help", "How to use") + nav("#/settings", "Settings") +
+      '<div class="side-foot">Demo. Sample content.<br>Signed in as Guest researcher</div>';
+    $("side").innerHTML = h; services(""); $("q").oninput = function () { services(this.value); };
+  }
+  function nav(href, label) { return '<a class="navlink" href="' + href + '"><span class="nm">' + esc(label) + "</span></a>"; }
+  function services(q) {
+    q = q.trim().toLowerCase(); var h = "";
+    CATS.forEach(function (c) {
+      var list = S.filter(function (s) { return s.cat === c[0] && (!q || (s.name + " " + s.sum).toLowerCase().indexOf(q) >= 0); });
+      if (!list.length) return;
+      h += '<div class="grp' + (closed[c[0]] && !q ? " closed" : "") + '"><button class="grp-head" type="button" data-grp="' + c[0] + '" aria-expanded="' + !(closed[c[0]] && !q) + '"><svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3l3 4 3-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' + c[1] + '<span class="n">' + list.length + '</span></button><div class="grp-body">' +
+        list.map(function (s) { return '<a class="navlink" href="#/service/' + s.id + '"><span class="ico">' + s.icon + '</span><span class="nm">' + esc(s.name) + '</span><span class="dot" role="img" aria-label="Ready" title="Ready"></span></a>'; }).join("") + "</div></div>";
+    });
+    $("svcs").innerHTML = h || '<div class="small" style="padding:8px 10px;color:var(--side-muted)">No service matches. Clear the search to see all ' + S.length + ".</div>";
+    mark();
+  }
+  function mark() { var h = location.hash || "#/"; Array.prototype.forEach.call(document.querySelectorAll(".side .navlink"), function (a) { var on = a.getAttribute("href") === h; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); }
+  $("side").addEventListener("click", function (e) { var g = e.target.closest("[data-grp]"); if (g) { closed[g.dataset.grp] = !closed[g.dataset.grp]; services($("q").value); } if (e.target.closest("a")) $("frame").classList.remove("side-open"); });
+  $("menu").onclick = function () { var f = $("frame"); if (matchMedia("(max-width: 900px)").matches) f.classList.toggle("side-open"); else f.classList.toggle("side-closed"); };
+
+  /* ---------- pages */
+  var wf0 = W[0];
+  var PROG = [["done", "done", "ready", "waiting"], ["waiting", "waiting", "waiting", "waiting"], [], [], []];
+  function statusPill(s) { return s === "done" ? '<span class="pill ok">&#10003; Done</span>' : s === "ready" ? '<span class="pill">&#9654; Ready</span>' : '<span class="pill gray">&#9675; Waiting</span>'; }
+
+  function home() {
+    return '<div class="hero"><span class="label">Your projects</span><h1 style="margin-top:8px">Build your own research pipeline.</h1><p class="muted" style="margin-top:8px;max-width:60ch">Pick a ready-made workflow or arrange your own: choose which agents run, in what order, and check what each one adds before the next begins.</p><div class="row" style="margin-top:16px"><a class="btn primary" href="#/new">New project</a><a class="btn" href="#/workflow">Continue where you left off</a></div></div>' +
+      '<h2 style="margin:26px 0 12px">Projects</h2><div class="grid two">' +
+      proj("#/workflow", "Prompt patterns for AI agents", "Do prompt patterns improve task success for AI coding agents?", wf0.name, 2, 16, "Find related work") +
+      proj("#/project/night-shift", "Night-shift sleep and medication errors", "Does short sleep before a night shift raise medication-administration errors among hospital nurses?", "Start from a funding opportunity", 5, 12, "Extract review criteria") + "</div>" +
+      '<h2 style="margin:26px 0 12px">Start from a workflow</h2><div class="grid auto">' + W.slice(0, 8).map(tpl).join("") +
+      '<a class="card tpl" href="#/new" style="border-style:dashed"><span class="label">Custom</span><h3>Build your own</h3><p class="small muted">Start empty. Add stages and steps, and attach an agent to each.</p></a></div>' +
+      '<p class="small muted" style="margin-top:12px">' + W.length + " workflows ship with the class platform. Eight are shown.</p>";
+  }
+  function proj(href, name, q, wfName, done, total, next) { return '<a class="card stack" href="' + href + '"><div class="row between"><h3>' + esc(name) + '</h3><span class="pill">' + esc(wfName) + '</span></div><p class="small muted">' + esc(q) + '</p><div class="progress" role="img" aria-label="' + done + " of " + total + ' steps done"><div style="width:' + Math.round(done / total * 100) + '%"></div></div><div class="small"><strong>' + done + " of " + total + "</strong> steps done · Next: " + esc(next) + "</div></a>"; }
+  function tpl(w) { return '<a class="card tpl" href="#/new"><span class="label">Workflow</span><h3>' + esc(w.name) + '</h3><p class="small muted">' + esc(w.desc) + "</p><ol>" + w.stages.slice(0, 5).map(function (s) { return "<li>" + esc(s.name) + "</li>"; }).join("") + "</ol></a>"; }
+
+  function workflow() {
+    var bind = { "Find related work": "paper-scout", "Identify gaps in current work": "source-rank", "Find datasets": "dataset-finder", "Prepare the data": "data-prep", "Draft the report": "draft-writer", "Check citations": "warrant", "Choose the method": "study-blueprint", "Record the results": "repro-check", "Run the analysis": "dataviz", "Link results to claims": "assumption-auditor" };
+    return '<span class="label">Workflow</span><h1 style="margin:8px 0 6px">' + esc(wf0.name) + '</h1><p class="muted" style="max-width:70ch">' + esc(wf0.desc) + " Each step names the agent that does it, so you can swap one for another.</p>" +
+      '<div class="row" style="margin:16px 0"><span class="pill ok">&#10003; 2 done</span><span class="pill">&#9654; 1 ready</span><span class="pill gray">&#9675; 13 waiting</span><button class="btn sm" type="button" data-demo="Editing a workflow is part of the class platform. This demo is read-only.">Edit pipeline</button></div>' +
+      wf0.stages.map(function (st, i) {
+        return '<details class="stage' + (i === 0 ? " current" : "") + '"' + (i < 2 ? " open" : "") + '><summary><span class="num">' + (i + 1) + '</span><div style="flex:1"><h3>' + esc(st.name) + '</h3><div class="small muted">' + st.steps.length + " steps</div></div>" + (i === 0 ? '<span class="pill">Current stage</span>' : '<span class="pill gray">Waiting</span>') + "</summary>" +
+          st.steps.map(function (name, j) { var s = (PROG[i] || [])[j] || "waiting", b = bind[name] && svc(bind[name]); return '<div class="step"><div style="flex:1"><div class="row between"><strong>' + esc(name) + "</strong>" + statusPill(s) + '</div><div class="small muted" style="margin-top:2px">' + (b ? 'Agent: <a href="#/service/' + b.id + '" style="color:var(--accent);text-decoration:underline">' + esc(b.name) + "</a>" : "Done by you, or by an agent you attach") + "</div></div></div>"; }).join("") + "</details>";
+      }).join("");
+  }
+
+  var GN = [["question", "Question", "Do prompt patterns improve agent task success?", 360, 70], ["paper", "Paper", "A prompt pattern catalog", 150, 170], ["paper", "Paper", "Agent benchmark study", 360, 190], ["paper", "Paper", "Instruction files in the wild", 570, 170], ["claim", "Claim", "Patterns raise success on multi-step tasks", 250, 300], ["gap", "Gap", "No catalog for long-running agents", 500, 300], ["dataset", "Dataset", "2,000 public instruction files", 640, 380], ["plan", "Plan", "Grant application plan", 110, 380]];
+  var GE = [[1, 0], [2, 0], [3, 0], [4, 1], [4, 2], [5, 3], [6, 5], [7, 0]];
+  function shape(t) { return t === "question" ? '<rect class="shape" x="-13" y="-13" width="26" height="26" rx="5" transform="rotate(45)"/>' : t === "paper" ? '<rect class="shape" x="-11" y="-14" width="22" height="28" rx="3"/>' : t === "claim" ? '<circle class="shape" r="13"/>' : t === "gap" ? '<path class="shape" d="M0 -15 L14 11 L-14 11 Z"/>' : t === "dataset" ? '<path class="shape" d="M-13 -9 A13 5 0 0 1 13 -9 V9 A13 5 0 0 1 -13 9 Z"/>' : '<path class="shape" d="M-13 -7 L0 -15 L13 -7 V8 L0 15 L-13 8 Z"/>'; }
+  function graph() {
+    var cut = function (s) { return s.length > 30 ? s.slice(0, 29) + "…" : s; };
+    return '<span class="label">Knowledge graph</span><h1 style="margin:8px 0 6px">Prompt patterns for AI agents</h1><p class="muted">Everything the agents have added to this project, and how it connects. Each kind of record has its own shape, so color is never the only cue.</p>' +
+      '<div class="graphwrap" style="margin-top:16px"><svg id="gsvg" viewBox="0 0 760 440" role="img" aria-label="Sample knowledge graph with 8 records">' +
+      GE.map(function (e) { var a = GN[e[0]], b = GN[e[1]]; return '<line x1="' + a[3] + '" y1="' + a[4] + '" x2="' + b[3] + '" y2="' + b[4] + '" stroke="var(--graph-edge)" stroke-width="1.5"/>'; }).join("") +
+      GN.map(function (n) { return '<g class="gnode" tabindex="0" transform="translate(' + n[3] + "," + n[4] + ')"><title>' + esc(n[1] + ": " + n[2]) + "</title>" + shape(n[0]) + '<text y="32" text-anchor="middle">' + esc(cut(n[2])) + "</text></g>"; }).join("") +
+      '</svg><div class="zoom"><button class="btn icon" type="button" data-zoom="in" aria-label="Zoom in">+</button><button class="btn icon" type="button" data-zoom="out" aria-label="Zoom out">&minus;</button><button class="btn icon" type="button" data-zoom="home" aria-label="Show the whole graph"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8l6-5 6 5M4 7v6h8V7"/></svg></button></div></div>' +
+      '<div class="row" style="margin-top:12px">' + [["question", "Question"], ["paper", "Paper"], ["claim", "Claim"], ["gap", "Gap"], ["dataset", "Dataset"], ["plan", "Plan"]].map(function (l) { return '<span class="row small" style="gap:6px"><svg width="26" height="26" viewBox="-18 -18 36 36" class="gnode" aria-hidden="true">' + shape(l[0]) + "</svg>" + l[1] + "</span>"; }).join("") + "</div>";
+  }
+  var zoom = 1;
+  function setZoom(z) { zoom = Math.max(.6, Math.min(2.4, z)); var w = 760 / zoom, h = 440 / zoom, g = $("gsvg"); if (g) g.setAttribute("viewBox", [(760 - w) / 2, (440 - h) / 2, w, h].join(" ")); }
+
+  function resources() {
+    var rows = [["notes/related-work.md", "Note", "Paper Scout", "Dec 5"], ["notes/grant-desk-career.md", "Grant application plan", "Grant Desk", "Dec 7"], ["notes/skill-check-report.md", "Skill report", "Skill Check", "Dec 7"], ["data/instruction-files.csv", "Dataset", "Dataset Finder", "Dec 4"], ["drafts/specific-aims.md", "Draft", "Draft Writer", "Dec 6"]];
+    return '<span class="label">Shared</span><h1 style="margin:8px 0 6px">Resources</h1><p class="muted">Files in this project. Every agent reads from and writes to the same place.</p><div class="card" style="margin-top:16px;padding:6px 10px;overflow-x:auto"><table><thead><tr><th>File</th><th>Kind</th><th>Added by</th><th>Updated</th></tr></thead><tbody>' + rows.map(function (r) { return "<tr><td><code>" + r[0] + "</code></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+
+  /* ---------- a service page: Home view, Tools, Skill, Check, About & logs (the class shell's tabs, in its order) */
+  var TABS = ["Home view", "Tools", "Skill", "Check", "About & logs"], tab = 0, vstate = "ready";
+  var SAMPLE = {
+    "grant-desk": function () { return '<div class="notice"><strong>It never submits.</strong> Grant Desk prepares an application. Submitting, contacting the funder and deciding eligibility stay with you and your sponsored programs office.</div><div class="row between" style="margin-top:14px"><h3>Faculty Early Career Development Program (CAREER)</h3><span class="pill">Due July 28, 2027</span></div><p class="small muted">National Science Foundation · 22 requirements quoted from the funder\'s text</p><h3 style="margin-top:14px">Eligibility rules, one by one</h3>' + [["appears met", "ok", "The lead researcher must hold a doctoral degree in a supported field by the deadline."], ["appears met", "ok", "The lead researcher must not have tenure at the deadline."], ["cannot tell", "gray", "The lead researcher must hold at least a half-time tenure-track assistant professor position."], ["cannot tell", "gray", "The lead researcher must not already have received this award."]].map(function (r) { return '<div class="item"><span class="pill ' + r[1] + '">' + r[0] + "</span> " + r[2] + "</div>"; }).join("") + '<h3 style="margin-top:14px">Checklist</h3>' + [["To do", "A Departmental Letter of at most 2 pages signed by the department head."], ["To do", "A Budget Justification of at most 5 pages."], ["Possible draft", "A Project Description with a research plan and an education plan."]].map(function (r) { return '<div class="item"><span class="pill gray">' + r[0] + "</span> " + r[1] + "</div>"; }).join(""); },
+    "skill-check": function () { return '<div class="row"><span class="pill ok">&#10003; 144 pass checks</span><span class="pill warn">&#9650; 6 need work</span><span class="pill bad">&#10005; 3 have errors</span></div><p class="small muted" style="margin-top:8px">153 skills checked by rules in code. Sample of the list:</p>' + [["Needs work", "warn", "find-related-work", "The stopping rule asks for five papers while step 8 forbids padding the list, so an agent may never finish."], ["Passes checks", "ok", "draft-the-question", "No problems found by the rules."], ["Passes checks", "ok", "check-citations", "No problems found by the rules."]].map(function (r) { return '<div class="item"><span class="pill ' + r[1] + '">' + r[0] + "</span> <code>" + r[2] + '</code><div class="small muted" style="margin-top:3px">' + r[3] + "</div></div>"; }).join("") + '<h3 style="margin-top:14px">Rehearsal</h3><blockquote>Done when: at least 5 Paper nodes are linked to the Question</blockquote><p class="small muted" style="margin-top:4px">An agent would stall here for a narrow question. Suggested fix: let the step also end when the person confirms a shorter list.</p>'; }
+  };
+  function viewBody(s) {
+    if (vstate === "loading") return '<div role="status" aria-label="Loading"><p class="small muted">Loading ' + esc(s.name) + '…</p><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:40%"></div></div>';
+    if (vstate === "empty") return '<div class="empty"><strong style="color:var(--ink)">Nothing here yet.</strong><p style="margin:6px 0 12px">' + esc(s.name) + ' has not added anything to this project.</p><button class="btn primary" type="button" data-state="ready">Show sample results</button></div>';
+    if (vstate === "error") return '<div class="notice bad" role="alert"><strong>Problem.</strong> The service did not answer in time. Nothing was changed in your project.<div style="margin-top:10px"><button class="btn" type="button" data-state="loading">Try again</button></div></div>';
+    if (SAMPLE[s.id]) return SAMPLE[s.id]();
+    return "<h3>" + esc(s.name) + '</h3><p class="muted" style="margin:6px 0 12px">' + esc(s.sum) + '</p><div class="notice">Sample view. In the class platform this panel shows the service\'s own home view. The working agent lives in the class repository and is not running in this browser.</div>';
+  }
+  function service(id) {
+    var s = svc(id); if (!s) return notFound();
+    var body;
+    if (tab === 0) body = '<div class="viewframe"><header><strong class="small">' + esc(s.name) + ' · home view</strong><div class="row"><span class="small muted">Preview a state:</span><div class="seg" role="group" aria-label="Preview a view state">' + [["ready", "Ready"], ["loading", "Loading"], ["empty", "Empty"], ["error", "Error"]].map(function (x) { return '<button type="button" data-state="' + x[0] + '" aria-pressed="' + (vstate === x[0]) + '">' + x[1] + "</button>"; }).join("") + '</div></div></header><div class="viewbody">' + viewBody(s) + '</div></div><p class="small muted" style="margin-top:8px">Every service view sits in this one frame: at most 640 pixels tall, scrolling inside, with loading, empty and error states.</p>';
+    else if (tab === 1) body = '<div class="card">' + (s.tools.length ? s.tools.map(function (t) { return '<div class="item row between"><code>' + esc(t) + '</code><button class="btn sm" type="button" data-demo="Tools run in the class platform. This demo does not call agents.">Run</button></div>'; }).join("") : '<div class="empty">This service lists no tools in the demo data.</div>') + "</div>";
+    else if (tab === 2) body = '<div class="card stack"><span class="label">When the agent should use it</span><p>' + esc(s.desc) + '</p><p class="small muted">This is the description from the service\'s skill file. It is all the agent sees before it decides to enable the service.</p></div>';
+    else if (tab === 3) body = '<div class="card">' + ["Manifest is valid and matches the folder name", "Health check answers", "Tools are listed over the Model Context Protocol", "Skill is published and its description matches the manifest", "Every tool also returns plain text", "Icon is square and letter-free"].map(function (c) { return '<div class="item row between"><span>' + c + '</span><span class="pill ok">&#10003; Pass</span></div>'; }).join("") + '</div><p class="small muted" style="margin-top:8px">Sample result. The real contract check runs in the class platform.</p>';
+    else body = '<div class="card"><table><tbody><tr><th>Owner</th><td>' + esc(s.owner) + "</td></tr><tr><th>Category</th><td>" + esc(s.cat) + "</td></tr><tr><th>Service id</th><td><code>" + esc(s.id) + "</code></td></tr><tr><th>Capabilities</th><td>" + (s.caps.length ? s.caps.map(function (c) { return "<code>" + esc(c) + "</code>"; }).join(" ") : "None declared") + '</td></tr><tr><th>Logs</th><td class="muted">Logs are kept by the running service in the class repository. None are shown in this demo.</td></tr></tbody></table></div>';
+    return '<div class="row" style="gap:14px;align-items:flex-start"><span style="width:52px;height:52px;border-radius:12px;overflow:hidden;flex:none;display:block" aria-hidden="true">' + s.icon.replace("<svg", '<svg width="52" height="52"') + '</span><div style="flex:1;min-width:220px"><div class="row"><h1>' + esc(s.name) + '</h1><span class="pill ok">&#9679; Ready</span><span class="pill gray">' + esc(s.cat) + '</span></div><p class="muted" style="margin-top:4px;max-width:75ch">' + esc(s.sum) + '</p><p class="small muted" style="margin-top:2px">Built by ' + esc(s.owner) + "</p></div></div>" +
+      '<div class="tabs" role="tablist">' + TABS.map(function (t, i) { return '<button class="tab" role="tab" type="button" aria-selected="' + (i === tab) + '" data-tab="' + i + '">' + t + "</button>"; }).join("") + '</div><div role="tabpanel">' + body + "</div>";
+  }
+
+  function settings() {
+    var p = pref();
+    return '<span class="label">Shared</span><h1 style="margin:8px 0 16px">Settings</h1><div class="stack" style="max-width:640px">' +
+      '<div class="card stack"><h3>Appearance</h3><div class="seg" role="group" aria-label="Color mode">' + [["system", "System"], ["light", "Light"], ["dark", "Dark"]].map(function (x) { return '<button type="button" data-theme-set="' + x[0] + '" aria-pressed="' + (p === x[0]) + '">' + x[1] + "</button>"; }).join("") + '</div><p class="small muted">Dark is the default. Your choice is remembered in this browser.</p></div>' +
+      '<div class="card stack"><h3>Agent model</h3><select class="field" disabled aria-label="Agent model"><option>Chosen in the class platform</option></select><p class="small muted">Not available in the demo. No model is connected to this page.</p></div>' +
+      '<div class="card stack"><h3>API keys</h3><input class="field" disabled aria-label="API key" placeholder="Keys are not accepted in the demo"><p class="small muted">In the class platform, keys stay on your own machine and services never receive them. This demo does not take or store keys.</p></div></div>';
+  }
+  function design() {
+    var sw = function (v, n) { return '<div class="sw"><i style="background:var(' + v + ')"></i><span>' + n + "</span><code>" + v + "</code></div>"; };
+    return '<span class="label">Shared</span><h1 style="margin:8px 0 6px">Design definition</h1><p class="muted" style="max-width:72ch">One definition for the whole platform: the class interface rules, with the Fleet look. Switch the color mode to see every value change. Variable names match the class shell, so a service that uses them picks up this look without code changes.</p>' +
+      '<h2 style="margin:24px 0 10px">Color</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">' + sw("--bg", "Page") + sw("--panel", "Surface") + sw("--panel-3", "Inset") + sw("--ink", "Text") + sw("--muted", "Quiet text") + sw("--line-strong", "Border") + sw("--accent", "Accent") + sw("--btn-bg", "Main button") + sw("--ok", "Done") + sw("--warn", "Attention") + sw("--bad", "Problem") + sw("--side", "Menu") + "</div>" +
+      '<h2 style="margin:24px 0 10px">Type</h2><div class="card stack"><div><span class="label">Labels: Antonio, uppercase</span></div><div style="font:400 30px/1.15 var(--display)">Headings: Libre Caslon Text</div><div>Body and controls: Inter. Sentence case everywhere.</div></div>' +
+      '<h2 style="margin:24px 0 10px">Controls</h2><div class="card row"><button class="btn primary" type="button">Main action</button><button class="btn" type="button">Secondary</button><button class="btn" type="button" disabled>Unavailable</button><span class="pill ok">&#10003; Done</span><span class="pill">&#9654; Ready</span><span class="pill gray">&#9675; Waiting</span><span class="pill warn">&#9650; Needs work</span><span class="pill bad">&#10005; Problem</span></div><p class="small muted" style="margin-top:8px">The main button is gold in dark mode and black in light mode. One main action per screen.</p>' +
+      '<h2 style="margin:24px 0 10px">Rules every page follows</h2><div class="card"><table><thead><tr><th>Rule</th><th>What it means</th></tr></thead><tbody>' +
+      [["Shared colors only", "Use the variables above. Never a fixed color, so light and dark both work."], ["Dark by default", "Dark mode first, with a toggle to light. The choice is remembered."], ["Three states", "Every view shows something while loading, a sentence and a next step when empty, and the error text with a Try again button when something fails."], ["One frame", "A service view is at most 640 pixels tall and scrolls inside."], ["Never color alone", "Pair every color with text or a shape. Status pills carry a word and a mark; graph records differ by shape."], ["One icon style", "Square, letter-free icons, shown at one size in the menu."], ["Text alongside every view", "Every tool also returns plain text, so an agent without a screen still works."], ["Landing first", "The public page tells the story by scrolling. The app opens only from \"Open the app\"."]].map(function (r) { return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<h2 style="margin:24px 0 10px">Words</h2><div class="card"><table><thead><tr><th>Say</th><th>Not</th></tr></thead><tbody><tr><td>project</td><td>workspace</td></tr><tr><td>service, or agent when speaking to researchers</td><td>plugin, add-on</td></tr><tr><td>knowledge graph</td><td>knowledge base</td></tr><tr><td>dataset</td><td>data set</td></tr><tr><td>ready, waiting, done</td><td>pending, blocked</td></tr></tbody></table></div>';
+  }
+  function help() {
+    return '<span class="label">Shared</span><h1 style="margin:8px 0 16px">How to use</h1><div class="grid two">' + [["Create a project", "Choose New project, pick a workflow or build your own, and state your research question."], ["Open a service", "Pick it from the menu. Its home view shows what it does; Tools lists what it can run."], ["Ask the agent", "Use Ask the agent at the top right. Each reply lists the tools it called."], ["Read a status", "Every status is a word with a mark: Done, Ready or Waiting. A green dot in the menu means the service is ready."]].map(function (c, i) { return '<div class="card stack"><span class="num">' + (i + 1) + "</span><h3>" + c[0] + '</h3><p class="muted">' + c[1] + "</p></div>"; }).join("") + "</div>";
+  }
+  function newProject() { return '<span class="label">New project</span><h1 style="margin:8px 0 6px">Start a project</h1><p class="muted">Pick a workflow to see its stages. Creating projects happens in the class platform; this demo is read-only.</p><div class="grid auto" style="margin-top:16px">' + W.map(tpl).join("") + "</div>"; }
+  function night() { return '<span class="label">Project</span><h1 style="margin:8px 0 6px">Night-shift sleep and medication errors</h1><p class="muted" style="max-width:70ch">Does short sleep before a night shift raise medication-administration errors among hospital nurses? This is the sample project that ships with the class platform.</p><div class="grid two" style="margin-top:16px"><a class="card stack" href="#/service/grant-desk"><h3>Grant application plan</h3><p class="small muted">Five checklist items are open. See Grant Desk.</p></a><a class="card stack" href="#/graph"><h3>Knowledge graph</h3><p class="small muted">See how the project\'s records connect.</p></a></div>'; }
+  function notFound() { return '<div class="empty"><strong style="color:var(--ink)">That page is not in the demo.</strong><p style="margin:6px 0 12px">Go back to your projects.</p><a class="btn primary" href="#/">Your projects</a></div>'; }
+
+  var last = "";
+  function route() {
+    var h = location.hash || "#/", parts = h.slice(2).split("/"), html, crumb;
+    if (h !== last) { if (parts[0] === "service") { tab = 0; vstate = "ready"; } last = h; }
+    if (h === "#/") { html = home(); crumb = "Projects"; }
+    else if (parts[0] === "workflow") { html = workflow(); crumb = "Prompt patterns for AI agents / Workflow"; }
+    else if (parts[0] === "graph") { html = graph(); crumb = "Prompt patterns for AI agents / Knowledge graph"; zoom = 1; }
+    else if (parts[0] === "resources") { html = resources(); crumb = "Resources"; }
+    else if (parts[0] === "service") { html = service(parts[1]); crumb = "Services / " + ((svc(parts[1]) || {}).name || "Not found"); }
+    else if (parts[0] === "settings") { html = settings(); crumb = "Settings"; }
+    else if (parts[0] === "design") { html = design(); crumb = "Design definition"; }
+    else if (parts[0] === "help") { html = help(); crumb = "How to use"; }
+    else if (parts[0] === "new") { html = newProject(); crumb = "New project"; }
+    else if (parts[0] === "project") { html = night(); crumb = "Night-shift sleep and medication errors"; }
+    else { html = notFound(); crumb = "Not found"; }
+    $("page").innerHTML = html; $("crumbs").textContent = crumb; document.title = "Fleet: " + crumb.split(" / ").pop(); mark();
+  }
+  window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); $("page").focus({ preventScroll: true }); });
+
+  var toastT;
+  function toast(msg) { var t = $("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(92vw,520px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;box-shadow:var(--shadow)"; document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3800); }
+  $("page").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tab) { tab = +b.dataset.tab; route(); var sel = document.querySelector('.tab[aria-selected="true"]'); if (sel) sel.focus(); }
+    else if (b.dataset.state) { vstate = b.dataset.state; route(); if (vstate === "loading") setTimeout(function () { if (vstate === "loading") { vstate = "ready"; route(); } }, 1400); }
+    else if (b.dataset.zoom) setZoom(b.dataset.zoom === "home" ? 1 : zoom * (b.dataset.zoom === "in" ? 1.25 : .8));
+    else if (b.dataset.themeSet) { setTheme(b.dataset.themeSet); route(); }
+    else if (b.dataset.demo) toast(b.dataset.demo);
+  });
+
+  /* ---------- agent drawer: a scripted conversation. Nothing is sent anywhere. */
+  function calls(list) { return '<details class="calls"><summary>Tools called (' + list.length + ')</summary><ul style="margin:6px 0 0;padding-left:18px">' + list.map(function (c) { return "<li><strong>" + c[0] + "</strong> · <code>" + c[1] + "</code> · " + c[2] + "</li>"; }).join("") + "</ul></details>"; }
+  var seeded = false;
+  function seed() {
+    if (seeded) return; seeded = true;
+    $("chat").innerHTML = '<div class="notice">Demo conversation. This page is not connected to a model, and nothing you type leaves your browser.</div>' +
+      '<div class="msg user">What is still missing for my CAREER application, and by when?</div>' +
+      '<div class="msg bot">Three checklist items are open: the Departmental Letter, the Budget Justification, and the education plan inside the Project Description. The deadline found in the funder\'s text is July 28, 2027. Please confirm it. Grant Desk does not submit anything.</div>' +
+      calls([["Grant Desk", "list_applications", "succeeded, 0.4 seconds"], ["Grant Desk", "application_checklist", "succeeded, 0.7 seconds"]]);
+  }
+  function openAgent(on) { $("frame").classList.toggle("agent-open", on); $("ask").setAttribute("aria-expanded", on); if (on) { seed(); $("agentIn").focus(); } else $("ask").focus(); }
+  $("ask").onclick = function () { openAgent(!$("frame").classList.contains("agent-open")); };
+  $("agentClose").onclick = function () { openAgent(false); };
+  $("agentForm").onsubmit = function (e) {
+    e.preventDefault(); var v = $("agentIn").value.trim(); if (!v) return; $("agentIn").value = "";
+    $("chat").insertAdjacentHTML("beforeend", '<div class="msg user">' + esc(v) + '</div><div class="msg bot">This is a demo, so no agent answered that. In the class platform the agent would pick a service, call its tools, and list each call under its reply.</div>');
+    $("chat").scrollTop = $("chat").scrollHeight;
+  };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if ($("frame").classList.contains("side-open")) $("frame").classList.remove("side-open"); else if ($("frame").classList.contains("agent-open")) openAgent(false); } });
+
+  side(); applyTheme(); route();
+})();
+</script>
+</body>
+</html>

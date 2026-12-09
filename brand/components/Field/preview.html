@@ -1,0 +1,18 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Field</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600&family=Inter:wght@400;600;700&family=Libre+Caslon+Text&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"></head><body>
+<form class="rp-stack" style="padding:var(--space-6);max-width:440px" onsubmit="return false">
+  <div class="rp-field">
+    <label class="rp-field__label" for="q">Research question</label>
+    <input class="rp-input" id="q" placeholder="What do you want to find out?">
+    <span class="rp-field__hint">One sentence is enough to start.</span>
+  </div>
+  <div class="rp-field">
+    <label class="rp-field__label" for="n">Number of papers</label>
+    <input class="rp-input" id="n" value="abc" aria-invalid="true" aria-describedby="n-err">
+    <span class="rp-field__error" id="n-err">Enter a number from 1 to 50.</span>
+  </div>
+  <div class="rp-row">
+    <button class="rp-btn">Find papers</button>
+    <button class="rp-btn rp-btn--quiet" type="button">Cancel</button>
+  </div>
+</form>
+</body></html>

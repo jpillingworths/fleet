@@ -1,0 +1,18 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>States</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600&family=Inter:wght@400;600;700&family=Libre+Caslon+Text&display=swap"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"></head><body>
+<div class="rp-stack" style="padding:var(--space-6);max-width:520px">
+  <div class="rp-state" role="status">
+    <div class="rp-row"><span class="rp-spinner" aria-hidden="true"></span><p class="rp-state__title">Searching papers</p></div>
+    <p class="rp-state__text">This usually takes a few seconds.</p>
+  </div>
+  <div class="rp-state">
+    <p class="rp-state__title">No papers saved yet</p>
+    <p class="rp-state__text">Search for a topic and add the ones that matter.</p>
+    <button class="rp-btn rp-btn--secondary">Find papers</button>
+  </div>
+  <div class="rp-state rp-state--error" role="alert">
+    <p class="rp-state__title">Could not reach the paper index</p>
+    <p class="rp-state__text">Check that the service is running, then try again.</p>
+    <button class="rp-btn rp-btn--secondary">Try again</button>
+  </div>
+</div>
+</body></html>

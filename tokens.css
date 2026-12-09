@@ -1,0 +1,42 @@
+/* Fleet design tokens: the merged interface definition.
+   Variable NAMES follow the class shell (shell/app/globals.css and lib/view.ts), so a class service's page
+   would restyle itself from this file without code changes. VALUES are the Fleet palette: Vanderbilt's
+   black, gold and warm white. Dark is the default. A stored choice ("shell.theme", the class shell's key)
+   is applied as <html data-theme="light|dark"> before the page paints.
+   Rules that go with these tokens (class Core UI standards):
+   1. Use only these variables, never a fixed color.     4. A view is at most 640px tall and scrolls inside.
+   2. The same word for the same thing on every page.     5. Never color alone: pair it with text or a shape.
+   3. Every view has loading, empty and error states,     6. One icon style: square, letter-free.
+      and the error state has a Try again button.                                                        */
+:root {
+  color-scheme: dark;
+  --bg: #1c1c1c; --panel: #262626; --panel-2: #2a2a2a; --panel-3: #333333;
+  --ink: #f5f3ef; --ink-2: #dcd8cf; --muted: #a8a8a8;
+  --line: #404040; --line-2: #353535; --line-strong: #8a8a8a;
+  --accent: #cfae70; --accent-2: #e0c48f; --accent-soft: rgba(207,174,112,.16); --accent-tint: rgba(207,174,112,.08); --accent-line: rgba(207,174,112,.5); --accent-ink: #e0c48f;
+  --btn-bg: #cfae70; --btn-ink: #1c1c1c; --btn-hover: #e0c48f;
+  --ok: #7fc8a0; --ok-soft: rgba(127,200,160,.13); --ok-line: rgba(127,200,160,.4);
+  --warn: #e6b450; --warn-soft: rgba(230,180,80,.12); --warn-line: rgba(230,180,80,.42);
+  --bad: #f08c82; --bad-soft: rgba(240,140,130,.13); --bad-line: rgba(240,140,130,.42);
+  --side: #141414; --side-ink: #dcd8cf; --side-muted: #8f8f8f; --side-hover: #242424; --side-active: #2e2e2e;
+  --graph-edge: #6a6a6a; --graph-text: #dcd8cf; --graph-halo: #262626;
+  --paper: #f5f3ef; --paper-ink: #1c1c1c;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.22);
+  --display: "Libre Caslon Text", "Times New Roman", serif;
+  --font: Inter, Arial, sans-serif;
+  --label: Antonio, Impact, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f0e9; --panel: #ffffff; --panel-2: #faf8f4; --panel-3: #ece8df;
+  --ink: #1c1c1c; --ink-2: #3a3a3a; --muted: #5c5c5c;
+  --line: #d9d4c8; --line-2: #e6e2d8; --line-strong: #8a8578;
+  --accent: #7d5c1c; --accent-2: #946e24; --accent-soft: rgba(148,110,36,.13); --accent-tint: rgba(148,110,36,.06); --accent-line: rgba(148,110,36,.45); --accent-ink: #6b4e15;
+  --btn-bg: #1c1c1c; --btn-ink: #ffffff; --btn-hover: #3a3a3a;
+  --ok: #1f6f4a; --ok-soft: #e7f3ec; --ok-line: #a9d3bc;
+  --warn: #8a5a00; --warn-soft: #fbf1dc; --warn-line: #e3c98a;
+  --bad: #a3271c; --bad-soft: #fbe9e6; --bad-line: #e6b1aa;
+  --side: #1c1c1c; --side-ink: #dcd8cf; --side-muted: #9a9a9a; --side-hover: #2a2a2a; --side-active: #353535;
+  --graph-edge: #a39d8e; --graph-text: #3a3a3a; --graph-halo: #ffffff;
+  --shadow: 0 1px 2px rgba(28,28,28,.05), 0 6px 20px rgba(28,28,28,.07);
+}
